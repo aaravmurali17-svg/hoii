@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dwani 💖 Valentine</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    height: 100vh;
+    width: 100vw;
+    font-family: 'Comic Sans MS', cursive, sans-serif;
+    background: linear-gradient(135deg, #ff4d6d, #ffb703, #ffd6ff, #8ecae6);
+    background-size: 600% 600%;
+    animation: bgMove 10s ease infinite;
+    overflow: hidden;
+}
+
+@keyframes bgMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.container {
+    height: 100%;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+}
+
+.card {
+    background: rgba(255,255,255,0.95);
+    width: 100%;
+    max-width: 380px;
+    border-radius: 25px;
+    padding: 25px;
+    text-align: center;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+}
+
+h1 {
+    font-size: 2.2rem;
+    color: #ff006e;
+}
+
+h2 {
+    font-size: 1.4rem;
+    margin: 10px 0;
+}
+
+img {
+    width: 100%;
+    max-width: 240px;
+    border-radius: 20px;
+    margin: 15px 0;
+}
+
+.buttons {
+    position: relative;
+    height: 120px;
+    margin-top: 10px;
+}
+
+button {
+    padding: 14px 26px;
+    font-size: 1.2rem;
+    border: none;
+    border-radius: 16px;
+    cursor: pointer;
+    position: absolute;
+}
+
+#yes {
+    background: linear-gradient(135deg, #38b000, #70e000);
+    color: white;
+    left: 20px;
+    bottom: 15px;
+}
+
+#no {
+    background: linear-gradient(135deg, #ff006e, #ff4d6d);
+    color: white;
+    right: 20px;
+    bottom: 15px;
+}
+
+#message {
+    margin-top: 15px;
+    font-size: 1.5rem;
+    color: #ff006e;
+    font-weight: bold;
+}
+
+/* Floating emojis */
+.emoji {
+    position: absolute;
+    font-size: 24px;
+    animation: floatUp 6s linear infinite;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(100vh); opacity: 1; }
+    100% { transform: translateY(-10vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <div class="card">
+        <h1>Dwani 😍💖</h1>
+        <h2>Will you be my Valentine? 🌹💍</h2>
+
+        <img src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif" alt="cute love gif">
+
+        <div class="buttons">
+            <button id="yes">YES 😍</button>
+            <button id="no">NO 😜</button>
+        </div>
+
+        <div id="message"></div>
+    </div>
+</div>
+
+<script>
+const noBtn = document.getElementById("no");
+const texts = [
+    "No? 😐",
+    "Dwani pls 🥺",
+    "Think again 😏",
+    "Wrong answer 😌",
+    "Just tap YES 😍"
+];
+
+// Mobile-friendly: move on touch
+noBtn.addEventListener("touchstart", moveNo);
+noBtn.addEventListener("mouseover", moveNo);
+
+function moveNo() {
+    const x = Math.random() * 200;
+    const y = Math.random() * 80;
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+    noBtn.innerText = texts[Math.floor(Math.random() * texts.length)];
+}
+
+document.getElementById("yes").onclick = () => {
+    document.getElementById("message").innerHTML =
+        "YAYYYY DWANI 😍💖🎉<br>You made me so happy 🥰";
+};
+
+// Floating emojis
+setInterval(() => {
+    const emoji = document.createElement("div");
+    emoji.className = "emoji";
+    emoji.innerText = ["💖","😍","💘","🌹","🥰"][Math.floor(Math.random()*5)];
+    emoji.style.left = Math.random() * 100 + "vw";
+    emoji.style.animationDuration = (3 + Math.random()*4) + "s";
+    document.body.appendChild(emoji);
+
+    setTimeout(() => emoji.remove(), 7000);
+}, 400);
+</script>
+
+</body>
+</html>
